@@ -12,14 +12,17 @@
     "dist": "node scripts/preparar_build.js && electron-builder --win"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
+    "electron": "^22.3.27",
     "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "ar.com.woodtools.cotizaciones",
     "productName": "Cotizaciones WoodTools",
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        { "target": "nsis", "arch": ["x64", "ia32"] },
+        { "target": "portable", "arch": ["x64", "ia32"] }
+      ],
       "icon": "build/icon.ico"
     },
     "nsis": {

@@ -24,6 +24,37 @@ Quedan dos archivos en `dist/`:
 - **`Instalador-Cotizaciones-WoodTools-1.0.0.exe`** — se instala con doble clic, crea el acceso directo **Cotizaciones WoodTools** en el escritorio y el menú Inicio. No pide permisos de administrador.
 - **`Cotizaciones-WoodTools-Portable-1.0.0.exe`** — no necesita instalación: se ejecuta directo. Sirve para correrlo desde un pendrive o una carpeta compartida en red.
 
+### 32 y 64 bits
+
+Los dos `.exe` sirven para cualquier PC con Windows. Cada uno lleva adentro la
+versión de 64 bits y la de 32 bits, y al ejecutarse detecta solo cuál le
+corresponde a esa máquina: no hay que elegir nada ni repartir archivos distintos
+según la PC. En una PC con Windows ARM corre la de 64 bits por emulación.
+
+Como consecuencia cada archivo pesa alrededor del doble que uno de una sola
+arquitectura (son dos programas en uno). Si alguna vez hiciera falta armar uno
+para una sola, se saca la que no se usa en `package.json` →
+`build.win.target` (`"x64"` o `"ia32"`).
+
+Requisito mínimo: **Windows 7 SP1 o superior**, tanto en 32 como en 64 bits.
+
+### Por qué Electron está clavado en la versión 22
+
+`package.json` fija `electron` en `^22.3.27` **a propósito**: la 22 es la última
+que arranca en Windows 7, 8 y 8.1. De la 23 en adelante Electron exige Windows 10
+o superior, y en una PC vieja el programa directamente no abre — lo peor es que el
+instalador igual termina bien y crea el acceso directo, y recién al lanzarlo
+Windows tira un `Error no especificado` que no explica nada.
+
+**Mientras haya PC con Windows 7 en la empresa, no subir esa versión.** El día que
+no quede ninguna, se actualiza Electron a la última y se rearman los `.exe`.
+
+La contrapartida de quedarse en la 22 es que esa rama no recibe parches de
+seguridad desde octubre de 2023, y por eso `npm install` muestra un cartel de
+vulnerabilidades. En este caso el riesgo es acotado: la aplicación abre solo sus
+propios archivos locales y lo único que pide por internet es el listado de
+localidades cuando el país no es Argentina.
+
 Para probar la aplicación sin empaquetar: `npm start`.
 
 ### Cómo repartirlo sin el aviso de Windows (SmartScreen)

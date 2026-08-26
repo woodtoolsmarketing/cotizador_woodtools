@@ -35,7 +35,18 @@ if (descarga.status !== 0 || !fs.existsSync(archivo7z)) {
   process.exit(1);
 }
 
-const sieteZip = path.join(__dirname, '..', 'node_modules', '7zip-bin', 'win', 'x64', '7za.exe');
+// El 7za.exe tiene que ser el de la arquitectura de ESTA PC (la que arma el
+// build), que no tiene por qué coincidir con la del .exe que se genera: en una
+// máquina de 32 bits la carpeta win/x64 no existe. Si no está la del host, se
+// usa la de 32 bits, que corre en cualquier Windows.
+const carpeta7z = path.join(__dirname, '..', 'node_modules', '7zip-bin', 'win');
+const sieteZip = [process.arch, 'ia32']
+  .map(a => path.join(carpeta7z, a, '7za.exe'))
+  .find(f => fs.existsSync(f));
+if (!sieteZip) {
+  console.error('No se encontró 7za.exe en node_modules/7zip-bin/win. ¿Falta npm install?');
+  process.exit(1);
+}
 console.log('Extrayendo (los 2 errores de symlink de macOS son esperados e inofensivos)...');
 spawnSync(sieteZip, ['x', '-y', '-snld', archivo7z, '-o' + destino], { stdio: 'inherit' });
 
