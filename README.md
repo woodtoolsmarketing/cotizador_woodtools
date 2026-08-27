@@ -67,6 +67,37 @@ El aviso azul "Windows protegió tu PC" aparece solo cuando el archivo viene mar
 
 La única forma de que nunca aparezca, incluso bajándolo de internet, es firmar el ejecutable con un **certificado de firma de código** (es un servicio pago, p. ej. Azure Trusted Signing ≈ US$ 10/mes o un certificado OV ≈ US$ 100–400/año). Si algún día se contrata uno, electron-builder lo integra con unas pocas líneas de configuración.
 
+## Aplicación para celular (Android / iOS)
+
+Está en la carpeta `movil/`, hecha con Expo. Es **el mismo formulario**: la app del
+celular no tiene una copia propia del código, muestra la app web de este repo
+adentro de un WebView. Si cambia el cálculo del IVA o el formato del PDF se toca
+`js/app.js` una sola vez y cambia en los tres lados (web, PC y celular).
+
+Lo único que existe solo en el celular es la entrega del PDF: en un navegador
+`doc.save()` dispara una descarga, pero en un teléfono no hay descargas, así que
+está interceptado y el PDF sale por el menú de compartir de Android (guardarlo,
+mandarlo por WhatsApp, por mail).
+
+Para probarlo sin compilar nada, con la app **Expo Go** en el celular:
+
+```
+cd movil
+npm install        (la primera vez)
+npm start
+```
+
+Para generar el APK instalable, con una cuenta gratuita de Expo:
+
+```
+cd movil
+npx eas-cli login
+npm run apk
+```
+
+Los detalles (cuentas necesarias, costos de Google Play y Apple, y qué hay que
+regenerar al tocar la app web) están en [movil/README.md](movil/README.md).
+
 ## Comportamiento de los campos
 
 - **Fecha**: se completa sola con el día de hoy (se puede cambiar).
@@ -96,6 +127,8 @@ js/localidades_ar.js        Localidades de Argentina (generada)
 js/lib/                     jsPDF y AutoTable (locales, funciona sin internet)
 scripts/generar_paises.js   Regenera js/paises.js (node scripts/generar_paises.js)
 Imagenes/                   Logos originales (se ven en la página web)
+electron/main.js            Ventana de la aplicación de escritorio
+movil/                      App de celular (Expo) - ver movil/README.md
 ```
 
 ## Notas

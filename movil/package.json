@@ -1,0 +1,31 @@
+{
+  "name": "cotizaciones-woodtools-movil",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "~57.0.17",
+    "expo-file-system": "~57.0.6",
+    "expo-sharing": "~57.0.16",
+    "expo-splash-screen": "~57.0.8",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-webview": "13.16.1"
+  },
+  "scripts": {
+    "empaquetar": "node scripts/empaquetar_web.js",
+    "prestart": "npm run empaquetar",
+    "start": "expo start",
+    "preandroid": "npm run empaquetar",
+    "android": "expo start --android",
+    "preios": "npm run empaquetar",
+    "ios": "expo start --ios",
+    "preweb": "npm run empaquetar",
+    "web": "expo start --web",
+    "apk": "npm run empaquetar && npx eas-cli build --platform android --profile preview",
+    "playstore": "npm run empaquetar && npx eas-cli build --platform android --profile production"
+  },
+  "private": true,
+  "description": "Version para celular del cotizador de Wood Tools S.R.L."
+}
