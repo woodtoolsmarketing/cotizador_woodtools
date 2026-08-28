@@ -30,6 +30,12 @@
           "backgroundColor": "#ffffff"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "458b497e-d34f-4d3a-8e5e-a8afee5b3d72"
+      }
+    },
+    "owner": "woodtoolssrl"
   }
 }
