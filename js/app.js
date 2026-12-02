@@ -122,6 +122,27 @@ function crearBuscador(input, obtenerOpciones, alElegir) {
 
   input.addEventListener('focus', mostrar);
   input.addEventListener('input', mostrar);
+
+  // Tab (o Enter) completa con la PRIMERA opción filtrada —la de más arriba en
+  // la lista—, igual que si se hiciera clic en ella. Con Tab, además, el foco
+  // sigue al próximo campo (no lo frenamos); Enter sólo completa, sin enviar.
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' && e.key !== 'Enter') return;
+    if (lista.style.display !== 'block') return;
+    const opciones = obtenerOpciones();
+    if (typeof opciones === 'string') return; // es un aviso, no hay nada que elegir
+    const consulta = normalizar(input.value.trim());
+    const filtradas = consulta === ''
+      ? opciones
+      : opciones.filter(o => normalizar(o.texto).includes(consulta));
+    if (filtradas.length === 0) return;
+    const opcion = filtradas[0];
+    input.value = opcion.valor;
+    lista.style.display = 'none';
+    if (alElegir) alElegir(opcion);
+    if (e.key === 'Enter') e.preventDefault();
+  });
+
   input.addEventListener('blur', () => {
     setTimeout(() => { lista.style.display = 'none'; }, 150);
   });
